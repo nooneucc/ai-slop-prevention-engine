@@ -1,0 +1,29 @@
+name: AI Slop Prevention
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  strict-gate:
+    name: strict-gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run strict quality gate
+        env:
+          SLOP_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node scripts/quality-gate.mjs
