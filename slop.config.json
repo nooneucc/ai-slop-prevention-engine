@@ -1,0 +1,21 @@
+{
+  "mode": "strict",
+  "designBrief": "DESIGN.md",
+  "uiExtensions": [
+    ".html",
+    ".css",
+    ".scss",
+    ".sass",
+    ".less",
+    ".jsx",
+    ".tsx",
+    ".vue",
+    ".svelte"
+  ],
+  "checks": [
+    {
+      "name": "engine tests",
+      "command": "node --test"
+    }
+  ]
+}
